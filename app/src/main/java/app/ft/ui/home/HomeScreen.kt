@@ -417,7 +417,6 @@ private fun usbSteps(running: Boolean, connected: Boolean, projecting: Boolean) 
     StepItem(stringResource(R.string.step_on_car_screen), projecting, hint = if (connected) stringResource(R.string.step_starting_picture) else null)
 )
 
-@Composable
 /**
  * Steps for the wireless box mode.
  *
@@ -425,6 +424,7 @@ private fun usbSteps(running: Boolean, connected: Boolean, projecting: Boolean) 
  * has to do is get the phone onto that network. There is no hotspot to switch on
  * and no Wi-Fi Direct group to join.
  */
+@Composable
 private fun boxSteps(
     running: Boolean,
     connected: Boolean,
