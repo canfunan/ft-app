@@ -185,7 +185,7 @@ fun CarsScreen(
                             CarsChoice(
                                 title = stringResource(R.string.cars_transport),
                                 options = transportOptions(),
-                                chosen = profile.linkMode.coerceIn(0, 2),
+                                chosen = profile.linkMode.coerceIn(0, 3),
                                 enabled = selected
                             ) { mode ->
                                 if (cars.state.value.activeId == profile.id) {
@@ -203,6 +203,22 @@ fun CarsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(vertical = 8.dp)
                         )
+                        if (profile.protocol == CarProtocol.CARLIFE && profile.linkMode == 3) {
+                            BoxAddressField(
+                                initial = cars.prefsFor(profile.id)?.boxAddress.orEmpty(),
+                                enabled = selected
+                            ) { typed ->
+                                if (cars.state.value.activeId == profile.id) {
+                                    cars.prefsFor(profile.id)?.boxAddress = typed
+                                }
+                            }
+                            Text(
+                                stringResource(R.string.cars_box_hint),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(vertical = 8.dp)
+                            )
+                        }
                         CarsSwitch(stringResource(R.string.cars_autoconnect), profile.autoConnect, selected) { enabled ->
                             if (cars.state.value.activeId == profile.id) cars.prefsFor(profile.id)?.autoConnect = enabled
                         }
@@ -386,7 +402,7 @@ private fun OperationError() {
 }
 
 @Composable
-private fun transportOptions() = (0..2).map { Option(stringResource(transportTitle(it))) }
+private fun transportOptions() = (0..3).map { Option(stringResource(transportTitle(it))) }
 
 const val NEW_CAR = "+new"
 
@@ -394,3 +410,33 @@ const val NEW_CAR = "+new"
 internal fun CarProfile.displayName(): String = if (id == CarProfiles.LEGACY_ID && name == CarProfiles.DEFAULT_NAME) stringResource(R.string.cars_my_car) else name
 
 private val carSettingsPages = listOf(SettingsPage.CAR, SettingsPage.PICTURE, SettingsPage.SOUND, SettingsPage.CAR_SCREEN, SettingsPage.ANDROID_AUTO)
+
+/**
+ * Address of the wireless box, when the user knows it.
+ *
+ * Kept as local state and only written back when it looks like an address, so
+ * typing does not fight the stored value on every keystroke.
+ */
+@Composable
+private fun BoxAddressField(initial: String, enabled: Boolean, onCommit: (String) -> Unit) {
+    var text by androidx.compose.runtime.remember(initial) {
+        androidx.compose.runtime.mutableStateOf(initial)
+    }
+    OutlinedTextField(
+        value = text,
+        onValueChange = { typed ->
+            text = typed
+            val clean = typed.trim()
+            // Commit when empty (meaning "announce everywhere") or a valid host.
+            if (clean.isEmpty() || clean.matches(Regex("^[0-9a-zA-Z.\\-]+$"))) onCommit(clean)
+        },
+        label = { Text(stringResource(R.string.cars_box_address)) },
+        placeholder = { Text(stringResource(R.string.cars_box_address_hint)) },
+        singleLine = true,
+        enabled = enabled,
+        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+            keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri
+        ),
+        modifier = Modifier.fillMaxWidth()
+    )
+}

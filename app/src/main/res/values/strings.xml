@@ -159,8 +159,15 @@
     <string name="home_way_usb">Using USB</string>
     <string name="home_way_direct">Using WiFi + BL</string>
     <string name="home_way_hotspot">Using Hotspot</string>
+    <string name="home_way_box">Using wireless box</string>
     <string name="home_connection">Connection</string>
     <string name="mode_hotspot">Hotspot</string>
+    <string name="mode_box">Wireless box</string>
+    <string name="step_box_network">Phone on the box\'s Wi-Fi</string>
+    <string name="step_box_network_hint_auto">Join the Wi-Fi network the box creates, then come back here.</string>
+    <string name="step_box_network_hint_addr">Join the box\'s Wi-Fi. The box will be contacted at %1$s.</string>
+    <string name="step_box_connect">The box connects to FT</string>
+    <string name="step_box_project">The car shows the projection</string>
     <string name="mode_direct">WiFi + BL</string>
     <string name="mode_usb">USB</string>
     <string name="home_usb_takes_over">The car is on the USB cable. FT goes back to %1$s when it is unplugged.</string>

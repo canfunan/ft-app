@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play_perm_title">FT 请求权限之前</string>
+    <string name="play_perm_intro">FT 把手机显示在车机屏幕上。Android 接下来会请求以下权限。FT 没有账号、没有广告、没有统计，所用数据都留在你的手机上。</string>
+    <string name="play_perm_more">你可以随时在 Android 设置中更改这些权限。「设置 → 关于 FT」解释了每一项权限。</string>
+    <string name="play_perm_continue">继续</string>
+    <string name="play_perm_later">暂不</string>
+    <string name="play_touch_title">让车机触摸屏控制你的手机</string>
+    <string name="play_touch_body">FT 使用名为「FT 车机触摸」的无障碍服务，以便当手机屏幕或手机应用显示在车机上时，你在车机触摸屏上的点击和滑动能传达到手机，车机按键也能执行返回、主页和最近任务并打开通知。
+
+为此，该服务可以执行手势并查看屏幕上是哪个窗口。FT 仅在你的手机显示在车机上时使用它。它不会收集、存储或分享你屏幕上的任何内容，任何数据都不会离开你的手机。
+
+你可以随时在 Android 的无障碍设置中关闭它。</string>
+    <string name="play_starter_title">让 FT 启动 Android Auto 的车机服务器</string>
+    <string name="play_starter_body">Android Auto 只有在「车机服务器」运行时才会连接到 FT，而 Android 会在重启或 Android Auto 更新后关闭它。名为「FT — Android Auto 服务器」的独立无障碍服务可以替你重新开启。
+
+当你从 FT 启动 Android Auto 时，该服务会打开 Android Auto 设置，读取该屏幕以找到「启动车机服务器」，选中它然后返回 FT。它仅在 Android Auto 应用内、仅在你请求时、且最多八秒内工作。它无法执行手势。它不会收集、存储或分享读取到的任何内容，任何数据都不会离开你的手机。
+
+你可以随时在 Android 的无障碍设置中关闭它。</string>
+    <string name="play_disclosure_agree">同意并打开设置</string>
+    <string name="play_disclosure_decline">不用了</string>
+    <string name="settings_about_title">关于 FT</string>
+    <string name="settings_about_about">版本、隐私政策，以及 FT 为何请求各项权限</string>
+    <string name="about_version">版本 %1$s（%2$d）</string>
+    <string name="about_edition">Google Play 版</string>
+    <string name="about_privacy">隐私政策</string>
+    <string name="about_source">源代码</string>
+    <string name="about_license">许可：Apache 2.0</string>
+    <string name="about_data">FT 没有账号、没有广告、没有统计。你的设置、日志和车辆配置都留在手机上。天气小组件会把粗略位置发送给 Open-Meteo 以获取预报。诊断报告只有在你亲自分享时才会离开手机。</string>
+    <string name="about_permissions_title">权限以及 FT 为何请求它们</string>
+    <string name="about_review_permissions">查看权限</string>
+    <string name="about_trademarks">FT 是独立应用，与 Google、百度、华为或丰田无关联，也未获其认可。Android Auto 是 Google LLC 的商标。CarLife 是百度的商标。</string>
+    <string name="perm_nearby">附近设备与蓝牙</string>
+    <string name="perm_nearby_why">通过蓝牙和 WiFi 直连寻找并连接你的车辆，并在车机蓝牙连接时启动 FT。</string>
+    <string name="perm_location">定位</string>
+    <string name="perm_location_why">在 Android 12 及更早版本中，Android 需要它才能使用 WiFi 直连。车机屏幕上的速度和天气小组件也会用到它。</string>
+    <string name="perm_mic">麦克风</string>
+    <string name="perm_mic_why">把你的语音传给 Android Auto 中的助手，并与车机共享手机的声音。不会录音或存储。</string>
+    <string name="perm_media">音乐与视频</string>
+    <string name="perm_media_why">从车机屏幕播放保存在手机上的音乐和视频。</string>
+    <string name="perm_calendar">日历</string>
+    <string name="perm_calendar_why">在车机屏幕上显示你的下一个日程，仅在你添加日历小组件时使用。</string>
+    <string name="perm_notifications">通知</string>
+    <string name="perm_notifications_why">显示 FT 已连接到车辆，以便 Android 保持连接运行。</string>
+    <string name="perm_screen">屏幕共享</string>
+    <string name="perm_screen_why">在你请求时把手机屏幕或手机声音显示在车机上。Android 每次都会询问你。</string>
+    <string name="perm_overlay">在其他应用上层显示</string>
+    <string name="perm_overlay_why">在 Android Auto 和其他应用上层显示小小的 FT 按钮，方便你回到 FT。</string>
+    <string name="perm_settings">修改系统设置</string>
+    <string name="perm_settings_why">在手机屏幕显示于车机上时保持手机方向稳定，之后恢复原状。</string>
+    <string name="perm_battery">忽略电池优化</string>
+    <string name="perm_battery_why">防止 Android 在行车途中暂停 FT，否则会断开与车辆的连接。</string>
+    <string name="perm_accessibility">无障碍服务</string>
+    <string name="perm_accessibility_why">两个可选服务：一个让车机触摸屏在手机屏幕显示于车机上时控制手机，另一个开启 Android Auto 的车机服务器。开启前各自都有说明。</string>
+    <string name="perm_startup">开机启动与随车启动</string>
+    <string name="perm_startup_why">让 FT 在手机重启后等待车辆，并在车机蓝牙连接时启动。</string>
+    <string name="perm_network">WiFi 与互联网</string>
+    <string name="perm_network_why">通过手机热点或 WiFi 直连连接到车辆，并为天气小组件获取预报。</string>
+    <string name="perm_helper">车机上的应用（可选）</string>
+    <string name="perm_helper_why">开启 USB 调试后，你可以从电脑或手机自带的调试桥启动 FT 的助手。它在隐藏屏幕上为车机运行你的应用，并在手机重启时停止。</string>
+</resources>

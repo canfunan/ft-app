@@ -181,6 +181,20 @@ class Prefs(context: Context, vehicleProfileId: String = CarProfiles.selectedId(
     var swapTrackKeys: Boolean get() = bool("swapTrackKeys", false); set(v) = set("swapTrackKeys", v)
     var guidanceMode: Int get() = int("directions", CarAudioBus.GUIDANCE_UNTOUCHED); set(v) = set("directions", v)
     var linkMode: Int get() = int("linkMode", 0); set(v) = set("linkMode", v)
+    /**
+     * Wireless box mode (linkMode 3).
+     *
+     * Some aftermarket adapters (Baidu "BaiduBoxCarlifeC" family, e.g. Easyway /
+     * YunDian) plug into the car's USB port, present themselves to the car as a
+     * wired CarLife head unit, and let the phone join them over Wi-Fi. In that
+     * setup the box is a TCP *client* that dials the phone, so FT only has to
+     * listen on the usual ports and announce itself on the box's network — the
+     * same role it already plays in Hotspot mode.
+     *
+     * Difference from Hotspot mode: FT does not create the network itself.
+     * The box already provides it, so FT just needs the address to announce to.
+     */
+    var boxAddress: String get() = str("boxAddress", ""); set(v) = set("boxAddress", v.trim())
     var carWpsPin: String get() = str("carWpsPin", ""); set(v) = set("carWpsPin", v)
     var carJoinTimeoutSeconds: Int
         get() = JoinWatch.timeoutSeconds(int("carJoinTimeoutSeconds", JoinWatch.DEFAULT_TIMEOUT_SECONDS))
@@ -248,7 +262,7 @@ class Prefs(context: Context, vehicleProfileId: String = CarProfiles.selectedId(
             "pictureSize", "videoWidth", "videoHeight", "videoFps", "videoMinFps", "pictureBitrate", "videoQpFloor",
             "carDensity", "encoderSavePower", "savedVideoProfile", "videoProfileGeneration", "carSizedApps",
             "muteWhileProjecting", "soundOverBluetooth", "hideChatAudio", "iccoaMicGain", "directions",
-            "carName", "autoConnect", "carProtocol", "linkMode", "carP2pName", "carBtName", "carBtAddress",
+            "carName", "autoConnect", "carProtocol", "linkMode", "boxAddress", "carP2pName", "carBtName", "carBtAddress",
             "carBtReconnect", "carLifeVehicleAddress", "carLifeVehicleName", "carLifeWifiAddress", "carLifeVehicleRevision",
             "carWpsPin", "carJoinTimeoutSeconds", "swapTrackKeys", "wheelLongNext", "wheelLongPrev", "voiceAssistant",
             "gearReverse", "gearPark", "gearReverseSound", "gearParkSound", "gearReverseLevel", "gearParkLevel",

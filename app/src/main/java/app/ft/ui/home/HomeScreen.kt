@@ -162,7 +162,7 @@ fun HomeScreen(pad: PaddingValues, onOpenAccessibility: () -> Unit, onOpenOverla
         when {
             car.usb -> R.string.home_way_usb
             car.running -> if (car.direct) R.string.home_way_direct else R.string.home_way_hotspot
-            else -> when (linkMode) { 1 -> R.string.home_way_direct; 2 -> R.string.home_way_usb; else -> R.string.home_way_hotspot }
+            else -> when (linkMode) { 1 -> R.string.home_way_direct; 2 -> R.string.home_way_usb; 3 -> R.string.home_way_box; else -> R.string.home_way_hotspot }
         }
     )
     val status = when {
@@ -272,20 +272,27 @@ fun HomeScreen(pad: PaddingValues, onOpenAccessibility: () -> Unit, onOpenOverla
                 } else {
                     key(LocalLayoutDirection.current) {
                         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                            listOf(0 to stringResource(R.string.mode_hotspot), 1 to stringResource(R.string.mode_direct), 2 to stringResource(R.string.mode_usb)).forEachIndexed { i, (value, label) ->
+                            val modes = listOf(
+                                0 to stringResource(R.string.mode_hotspot),
+                                1 to stringResource(R.string.mode_direct),
+                                2 to stringResource(R.string.mode_usb),
+                                3 to stringResource(R.string.mode_box)
+                            )
+                            modes.forEachIndexed { i, (value, label) ->
                                 SegmentedButton(
                                     selected = linkMode == value,
                                     onClick = { pickMode(value) },
-                                    shape = SegmentedButtonDefaults.itemShape(i, 3)
+                                    shape = SegmentedButtonDefaults.itemShape(i, modes.size)
                                 ) { FitText(label) }
                             }
                         }
                     }
                     Spacer(Modifier.height(16.dp))
-                    AnimatedContent(targetState = if (cable) 2 else if (direct) 1 else 0, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "steps") { mode ->
+                    AnimatedContent(targetState = if (cable) 2 else if (direct) 1 else if (linkMode == 3) 3 else 0, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "steps") { mode ->
                         val steps = when (mode) {
                             2 -> usbSteps(running, connected, projecting)
                             1 -> directSteps(context, radios, car, running, connected, projecting)
+                            3 -> boxSteps(running, connected, projecting, app.prefs.boxAddress)
                             else -> hotspotSteps(context, radios, running, connected, projecting, car.hotspotClients)
                         }
                         Stepper(steps, running)
@@ -411,6 +418,24 @@ private fun usbSteps(running: Boolean, connected: Boolean, projecting: Boolean) 
 )
 
 @Composable
+/**
+ * Steps for the wireless box mode.
+ *
+ * The box provides the network and dials the phone, so the only thing the user
+ * has to do is get the phone onto that network. There is no hotspot to switch on
+ * and no Wi-Fi Direct group to join.
+ */
+private fun boxSteps(
+    running: Boolean,
+    connected: Boolean,
+    projecting: Boolean,
+    boxAddress: String
+) = listOf(
+    StepItem(stringResource(R.string.step_box_network), connected, hint = if (boxAddress.isEmpty()) stringResource(R.string.step_box_network_hint_auto) else stringResource(R.string.step_box_network_hint_addr, boxAddress)),
+    StepItem(stringResource(R.string.step_box_connect), running),
+    StepItem(stringResource(R.string.step_box_project), projecting)
+)
+
 private fun hotspotSteps(
     context: android.content.Context,
     radios: Radios,

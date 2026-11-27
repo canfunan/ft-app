@@ -736,6 +736,7 @@ class CarLifeService : Service() {
     private fun wayName(way: Int) = when (way) {
         1 -> "WiFi + BL"
         2 -> "USB"
+        3 -> "Wireless box"
         else -> "Hotspot"
     }
 
@@ -757,6 +758,7 @@ class CarLifeService : Service() {
         val wanted = when (prefs.linkMode) {
             1 -> 1
             2 -> 2
+            3 -> 3
             else -> 0
         }
         if (mode != -1 && mode != wanted) {
@@ -776,7 +778,11 @@ class CarLifeService : Service() {
         _state.update { it.copy(direct = wanted == 1, usb = false) }
         startWifiLink()
         if (fresh) {
-            if (wanted == 1) startDirect() else startHotspot()
+            when (wanted) {
+                1 -> startDirect()
+                3 -> startBox()
+                else -> startHotspot()
+            }
         }
     }
 
@@ -991,6 +997,34 @@ class CarLifeService : Service() {
         }
         step("Waiting for the car to join the hotspot")
         updateBeacon()
+        hotspotClients.start()
+    }
+
+    /**
+     * Wireless box mode.
+     *
+     * The box is already a TCP client: it dials the phone on the usual CarLife
+     * ports. FT therefore does not create any network here — it only has to
+     * listen (startWifiLink already did that) and announce itself so the box
+     * learns the phone's address.
+     *
+     * Two announcement paths:
+     *  1. A configured address, when the user typed the box IP in Settings.
+     *  2. Broadcast on every non-WiFi-Direct interface, which covers the case
+     *     where the phone joined the box's own AP and we do not know the IP yet.
+     */
+    private fun startBox() {
+        val addr = prefs.boxAddress
+        if (addr.isNotEmpty()) {
+            DiagLog.i(tag, "Box: announcing to the configured address $addr")
+            step("Talking to the box at $addr")
+        } else {
+            DiagLog.i(tag, "Box: no address configured, announcing on all local networks")
+            step("Waiting for the box to connect (join the box's Wi-Fi first)")
+        }
+        updateBeacon()
+        // The box connects by itself, but watching for hotspot-style clients is
+        // still useful: on some boxes the phone is the one that provides the AP.
         hotspotClients.start()
     }
 
@@ -1428,6 +1462,20 @@ class CarLifeService : Service() {
         finder?.joined == true && !p2pIface.isNullOrBlank() && iface == p2pIface
 
     private fun beaconTargets(): Collection<java.net.InetAddress> {
+        if (mode == 3) {
+            // Wireless box: announce to the configured box address when we have
+            // one, and always broadcast on every non-Wi-Fi-Direct interface so a
+            // box we have never talked to can still find us.
+            val out = LinkedHashSet<java.net.InetAddress>()
+            prefs.boxAddress.takeIf { it.isNotEmpty() }?.let { ip ->
+                runCatching { java.net.InetAddress.getByName(ip) }.getOrNull()?.let(out::add)
+            }
+            out.addAll(NetUtil.broadcastAddresses { !onWifiDirectSide(it) })
+            _state.value.hotspotClients?.forEach { ip ->
+                runCatching { java.net.InetAddress.getByName(ip) }.getOrNull()?.let(out::add)
+            }
+            return out
+        }
         if (mode != 1) {
             val out = LinkedHashSet<java.net.InetAddress>(NetUtil.broadcastAddresses { !onWifiDirectSide(it) })
             _state.value.hotspotClients?.forEach { ip -> runCatching { java.net.InetAddress.getByName(ip) }.getOrNull()?.let(out::add) }
@@ -1478,6 +1526,7 @@ class CarLifeService : Service() {
         val ready = when (mode) {
             0 -> true
             1 -> _state.value.wifiDirect
+            3 -> true   // box mode: the network is provided by the box
             else -> false
         }
         val want = wifiLink != null && !busy && ready

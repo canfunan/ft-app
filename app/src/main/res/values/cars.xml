@@ -22,6 +22,10 @@
     <string name="cars_transport_hotspot">Phone hotspot</string>
     <string name="cars_transport_direct">Wi-Fi + Bluetooth</string>
     <string name="cars_transport_usb">USB cable</string>
+    <string name="cars_transport_box">Wireless box</string>
+    <string name="cars_box_address">Box address (optional)</string>
+    <string name="cars_box_address_hint">e.g. 192.168.1.100</string>
+    <string name="cars_box_hint">For aftermarket adapters (Baidu CarLife box, Easyway / YunDian). Join the box\'s Wi-Fi, then press connect. Leave the address empty to announce on all local networks.</string>
     <string name="cars_transport_wireless">Wireless</string>
     <string name="cars_iccoa_transport">ICCOA uses a wireless connection. The CarLife connection method is kept for this car.</string>
     <string name="cars_autoconnect">Connect automatically</string>

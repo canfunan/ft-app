@@ -21,7 +21,8 @@ enum class Language(val key: String, val tag: String?) {
     ARABIC("ar", "ar-u-nu-latn"),
     SORANI("ckb", "ckb-u-nu-latn"),
     BADINI("kmr", "kmr-Arab-u-nu-latn"),
-    RUSSIAN("ru", "ru");
+    RUSSIAN("ru", "ru"),
+    CHINESE("zh", "zh-CN");
 
     companion object {
         fun of(key: String): Language = entries.firstOrNull { it.key == key } ?: SYSTEM
@@ -46,7 +47,7 @@ object Lang {
 
     fun rtl(language: Language = current.value): Boolean = when (language) {
         Language.ARABIC, Language.SORANI, Language.BADINI -> true
-        Language.ENGLISH, Language.RUSSIAN -> false
+        Language.ENGLISH, Language.RUSSIAN, Language.CHINESE -> false
         Language.SYSTEM -> TextUtils.getLayoutDirectionFromLocale(locale(language)) == View.LAYOUT_DIRECTION_RTL
     }
 

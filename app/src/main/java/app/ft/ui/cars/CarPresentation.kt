@@ -43,5 +43,6 @@ internal val CarProtocol.title: Int
 internal fun transportTitle(mode: Int): Int = when (mode) {
     1 -> R.string.cars_transport_direct
     2 -> R.string.cars_transport_usb
+    3 -> R.string.cars_transport_box
     else -> R.string.cars_transport_hotspot
 }
