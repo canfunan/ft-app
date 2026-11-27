@@ -436,6 +436,7 @@ private fun boxSteps(
     StepItem(stringResource(R.string.step_box_project), projecting)
 )
 
+@Composable
 private fun hotspotSteps(
     context: android.content.Context,
     radios: Radios,
